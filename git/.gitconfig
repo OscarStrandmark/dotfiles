@@ -1,0 +1,28 @@
+[user]
+    name = Oscar Strandmark
+[alias]
+    dog = log --oneline --decorate --graph --all
+    cp = cherry-pick
+    cpc = cherry-pick --continue
+    cpa = cherry-pick --abort
+    st = status
+    addu = add -u
+    logo = log --oneline
+    ch = checkout
+	showd = show --ext-diff
+	logd = log -p --ext-diff
+[core]
+    editor = nvim
+    autocrlf = input
+    excludesfile = ~/.gitignore
+[diff]
+	external = difft
+	tool = difft
+[merge]
+    renamelimit = 10000
+[pull]
+	rebase = true
+[init]
+    defaultBranch = master
+[include]
+    path = ~/.gitconfig.local
