@@ -6,6 +6,7 @@
 | `nvim/`         | `~/.config/nvim`                                  |
 | `bash/`         | `~/.bashrc`, `~/.bash_aliases`                    |
 | `git/`          | `~/.gitconfig`, `~/.gitignore`, `~/.config/git/ignore` |
+| `claude/`       | `~/.claude/CLAUDE.md`, `~/.claude/statusline.sh`, `~/.claude/hooks` |
 
 ## Install
 
@@ -22,3 +23,11 @@ The script also does these steps:
 
 - It asks for the git email for this machine and writes it to `~/.gitconfig.local`, which is not in the repo. Press Enter to keep the default, which is the current email in `~/.gitconfig.local` or the old `~/.gitconfig`.
 - It installs [difftastic](https://github.com/Wilfred/difftastic) (`difft`) to `~/.local/bin` from the latest GitHub release, if `difft` is not on your `PATH`. Git uses `difft` as its diff tool.
+- It merges `claude/settings.json` into `~/.claude/settings.json`. Repo values win. Keys that exist only in the local file, such as `autoMode`, are kept. The script backs up the old file first.
+
+## Machine-specific Claude files
+
+These files are not in the repo:
+
+- `~/.claude/CLAUDE.work.md`: work instructions. `claude/CLAUDE.md` imports it.
+- The `autoMode` block in `~/.claude/settings.json`: Claude Code reads it only from that file.

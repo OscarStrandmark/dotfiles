@@ -23,6 +23,9 @@ LINKS=(
     "git/.gitconfig:.gitconfig"
     "git/.gitignore:.gitignore"
     "git/ignore:.config/git/ignore"
+    "claude/CLAUDE.md:.claude/CLAUDE.md"
+    "claude/statusline.sh:.claude/statusline.sh"
+    "claude/hooks:.claude/hooks"
 )
 
 for arg in "$@"; do
@@ -102,6 +105,38 @@ install_difftastic() {
     chmod +x "$BIN_DIR/difft"
 }
 
+# ~/.claude/settings.json is not linked: Claude Code rewrites it, and machine-specific keys
+# such as autoMode (only read from this file) must stay out of the repo.
+# Repo values win; keys that exist only in the local file are kept.
+merge_claude_settings() {
+    local src="$DOTFILES/claude/settings.json"
+    local dest="$HOME/.claude/settings.json"
+
+    if [ ! -f "$dest" ]; then
+        echo "copy     ~/.claude/settings.json"
+        run mkdir -p "$(dirname "$dest")"
+        run cp "$src" "$dest"
+        return
+    fi
+
+    local merged
+    merged="$(jq -s '.[0] * .[1]' "$dest" "$src")"
+    if [ "$merged" = "$(jq . "$dest")" ]; then
+        echo "ok       ~/.claude/settings.json"
+        return
+    fi
+
+    echo "merge    ~/.claude/settings.json (backup -> ${BACKUP_DIR/#$HOME/\~}/.claude/settings.json)"
+    if $DRY_RUN; then
+        echo "  [dry-run] jq -s '.[0] * .[1]' $dest $src > $dest"
+        return
+    fi
+    mkdir -p "$BACKUP_DIR/.claude"
+    cp "$dest" "$BACKUP_DIR/.claude/settings.json"
+    BACKED_UP=true
+    printf '%s\n' "$merged" > "$dest"
+}
+
 link() {
     local src="$DOTFILES/$1"
     local dest="$HOME/$2"
@@ -133,6 +168,8 @@ setup_git_local
 for entry in "${LINKS[@]}"; do
     link "${entry%%:*}" "${entry#*:}"
 done
+
+merge_claude_settings
 
 install_difftastic
 
