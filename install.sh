@@ -105,6 +105,59 @@ install_difftastic() {
     chmod +x "$BIN_DIR/difft"
 }
 
+# The archive bundles its own JBR, so no system Java is needed.
+# nvim-lspconfig's kotlin_lsp config starts the server as `intellij-server`.
+install_kotlin_lsp() {
+    local install_dir="$HOME/.local/share/kotlin-lsp"
+    local launcher="$BIN_DIR/intellij-server"
+
+    if [ -x "$launcher" ]; then
+        echo "ok       kotlin-lsp ($(cat "$install_dir/build.txt" 2>/dev/null || echo unknown))"
+        return
+    fi
+
+    local suffix
+    case "$(uname -m)" in
+        x86_64) suffix="" ;;
+        aarch64|arm64) suffix="-aarch64" ;;
+        *) echo "skip     kotlin-lsp (unsupported architecture: $(uname -m))"; return ;;
+    esac
+
+    local version
+    version="$(curl -fsSL https://api.github.com/repos/Kotlin/kotlin-lsp/releases/latest \
+        | sed -n 's/.*"tag_name": *"kotlin-lsp\/v\([^"]*\)".*/\1/p')"
+    if [ -z "$version" ]; then
+        echo "skip     kotlin-lsp (could not find the latest release)"
+        return
+    fi
+
+    local url="https://download.jetbrains.com/language-server/kotlin-server/$version/kotlin-server-$version$suffix.tar.gz"
+    echo "install  kotlin-lsp $version -> $install_dir"
+    if $DRY_RUN; then
+        echo "  [dry-run] curl -fsSL $url | tar -xz --strip-components=1 -C $install_dir"
+        echo "  [dry-run] write launcher $launcher"
+        return
+    fi
+
+    local tmp
+    tmp="$(mktemp -d)"
+    curl -fsSL -o "$tmp/kotlin-lsp.tar.gz" "$url"
+    local expected
+    expected="$(curl -fsSL "$url.sha256" | cut -d' ' -f1)"
+    if [ "$(sha256sum "$tmp/kotlin-lsp.tar.gz" | cut -d' ' -f1)" != "$expected" ]; then
+        echo "skip     kotlin-lsp (checksum mismatch)"
+        rm -rf "$tmp"
+        return
+    fi
+
+    rm -rf "$install_dir"
+    mkdir -p "$install_dir" "$BIN_DIR"
+    tar -xzf "$tmp/kotlin-lsp.tar.gz" --strip-components=1 -C "$install_dir"
+    rm -rf "$tmp"
+    printf '#!/usr/bin/env bash\nexec "%s/bin/intellij-server" "$@"\n' "$install_dir" > "$launcher"
+    chmod +x "$launcher"
+}
+
 # ~/.claude/settings.json is not linked: Claude Code rewrites it, and machine-specific keys
 # such as autoMode (only read from this file) must stay out of the repo.
 # Repo values win; keys that exist only in the local file are kept.
@@ -172,6 +225,7 @@ done
 merge_claude_settings
 
 install_difftastic
+install_kotlin_lsp
 
 if $BACKED_UP && ! $DRY_RUN; then
     echo

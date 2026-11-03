@@ -23,7 +23,10 @@ return {
             -- Your COQ settings here
         }
     end,
-    -- No `config` needed in v2: lsp_ensure_capabilities is a no-op now, and
+    -- No capability setup needed in v2: lsp_ensure_capabilities is a no-op now, and
     -- Neovim 0.12's vim.lsp.protocol.make_client_capabilities() covers what
     -- v1 used to inject.
+    config = function()
+        vim.lsp.enable({ "kotlin_lsp" })
+    end,
 }

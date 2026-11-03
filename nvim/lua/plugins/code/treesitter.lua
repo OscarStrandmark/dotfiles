@@ -9,7 +9,7 @@ return {
         vim.treesitter.language.register("glimmer", "mustache")
         local ensure = {
             "java", "lua", "vim", "vimdoc", "javascript",
-            "html", "typescript", "css", "xml", "vue", "glimmer","rust"
+            "html", "typescript", "css", "xml", "vue", "glimmer", "rust", "kotlin"
         }
         if vim.fn.executable("tree-sitter") == 1 then
             require("nvim-treesitter").install(ensure)
