@@ -25,6 +25,7 @@ require("lazy").setup({
     spec = {
         -- import your plugins
         { import = "plugins.code" },
+        { import = "plugins.code.lsp" },
         { import = "plugins.ui" },
     },
     install = {

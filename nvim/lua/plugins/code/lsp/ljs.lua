@@ -1,5 +1,6 @@
 return {
     "idelice/nvim-jls",
+    dependencies = { "mason-org/mason.nvim" },
     opts = {},
     config = function(_, opts)
         local jls = require("jls")
