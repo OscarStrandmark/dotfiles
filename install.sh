@@ -11,6 +11,7 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 BIN_DIR="$HOME/.local/bin"
 GIT_LOCAL="$HOME/.gitconfig.local"
+DEFAULT_GIT_EMAIL="oscar.strandmark1@gmail.com"
 DRY_RUN=false
 BACKED_UP=false
 
@@ -53,6 +54,7 @@ setup_git_local() {
     if [ -z "$default" ] && [ -f "$HOME/.gitconfig" ] && [ ! -L "$HOME/.gitconfig" ]; then
         default="$(git config --file "$HOME/.gitconfig" user.email || true)"
     fi
+    default="${default:-$DEFAULT_GIT_EMAIL}"
 
     email="$default"
     if ! $DRY_RUN && [ -t 0 ]; then
