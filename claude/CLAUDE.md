@@ -33,12 +33,12 @@ Be concise when writing commit subject lines and follow conventional commits. Li
 # Subagent model selection
 When spawning subagents (via the Agent tool), pick the model with the `model` parameter based on the task. Ratings are 1-10 where **higher is always better** — for cost, 10 means most economical.
 
-| Model (override)       | Model ID            | Cost | Intelligence | Taste |
-|------------------------|---------------------|:----:|:------------:|:-----:|
-| `haiku` (Haiku 4.5)    | `claude-haiku-4-5`  | 10   | 4            | 5     |
-| `sonnet` (Sonnet 5.5)  | `claude-sonnet-5-5` | 8    | 7            | 7     |
-| `opus` (Opus 5.5)      | `claude-opus-5-5`   | 6    | 9            | 9     |
-| `fable` (Fable 5.1)    | `claude-fable-5-1`  | 2    | 10           | 9     |
+| Model (override) | Cost | Intelligence | Taste |
+|------------------|:----:|:------------:|:-----:|
+| `haiku`          | 10   | 4            | 5     |
+| `sonnet`         | 8    | 7            | 7     |
+| `opus`           | 6    | 9            | 9     |
+| `fable`          | 2    | 10           | 9     |
 
 Guidelines:
 - **Default to `sonnet`** for most subagent work — the best balance of cost and capability.
