@@ -51,7 +51,7 @@ for _, ns in ipairs({ "waybar", "notifications", "anyrun" }) do
 end
 
 hl.window_rule({
-    name    = "kitty-solid-text",
-    match   = { class = "^(kitty)$" },
+    name    = "solid-apps",
+    match   = { class = "^(kitty|librewolf)$" },
     opacity = "1.0 override 1.0 override",
 })

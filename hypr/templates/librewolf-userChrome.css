@@ -35,6 +35,12 @@
     --button-primary-hover-bgcolor: #{{sage}} !important;
     --button-primary-color: #{{bg}} !important;
     --link-color: #{{teal}} !important;
+    --toolbarbutton-border-radius: 0 !important;
+    --tab-border-radius: 0 !important;
+    --border-radius-small: 0 !important;
+    --border-radius-medium: 0 !important;
+    --border-radius-large: 0 !important;
+    --urlbar-icon-border-radius: 0 !important;
 }
 
 .tab-background {
@@ -49,7 +55,10 @@
     background-color: color-mix(in srgb, #{{teal}} 12%, transparent) !important;
 }
 
+#urlbar,
 #urlbar-background,
+.urlbar-background,
+#urlbar-input-container,
 #searchbar,
 .urlbarView-row,
 menupopup,
