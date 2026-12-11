@@ -213,6 +213,10 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
 
+hl.bind("Print",         hl.dsp.exec_cmd("hyprshot -m region --raw | satty --filename -"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m window --raw | satty --filename -"))
+hl.bind("CTRL + Print",  hl.dsp.exec_cmd("hyprshot -m output -m active --raw | satty --filename -"))
+
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
@@ -295,6 +299,13 @@ hl.window_rule({
 -- overlayLayerRule:set_enabled(false)
 
 -- Hyprland-run windowrule
+hl.window_rule({
+    name   = "float-satty",
+    match  = { class = "^(com.gabm.satty)$" },
+    float  = true,
+    center = true,
+})
+
 hl.window_rule({
     name  = "move-hyprland-run",
     match = { class = "hyprland-run" },

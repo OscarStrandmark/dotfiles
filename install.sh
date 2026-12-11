@@ -162,6 +162,11 @@ merge_claude_settings() {
 # Colour files for waybar, mako, anyrun, Qt, KDE, GTK and SDDM are generated from
 # hypr/colors.lua and are not in the repo.
 setup_rice() {
+    if [ ! -d "$HOME/Pictures/Screenshots" ]; then
+        echo "create   ~/Pictures/Screenshots"
+        run mkdir -p "$HOME/Pictures/Screenshots"
+    fi
+
     if command -v python3 >/dev/null 2>&1; then
         echo "generate colour files from hypr/colors.lua"
         run python3 "$DOTFILES/hypr/scripts/apply-colors.py"

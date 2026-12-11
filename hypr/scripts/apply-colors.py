@@ -13,6 +13,7 @@ TARGETS = {
     "kdeglobals": HOME / ".config/kdeglobals",
     "kde-scheme.colors": HOME / ".local/share/color-schemes/Bluloco.colors",
     "sddm-silent.conf": HYPR / "generated/sddm-bluloco.conf",
+    "satty-config.toml": HOME / ".config/satty/config.toml",
     "gtk.css": [HOME / ".config/gtk-3.0/gtk.css", HOME / ".config/gtk-4.0/gtk.css"],
 }
 

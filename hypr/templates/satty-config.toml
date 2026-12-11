@@ -1,0 +1,14 @@
+[general]
+fullscreen = false
+early-exit = true
+initial-tool = "arrow"
+copy-command = "wl-copy"
+output-filename = "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+save-after-copy = false
+primary-highlighter = "block"
+
+[font]
+family = "0xProto Nerd Font Propo"
+
+[color-palette]
+palette = ["#{{blue}}", "#{{yellow}}", "#{{red}}", "#{{green}}", "#{{orange}}", "#{{fg}}"]
