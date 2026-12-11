@@ -17,6 +17,8 @@ TARGETS = {
 }
 
 colors = dict(re.findall(r'^\s*(\w+)\s*=\s*"([0-9a-fA-F]{6})"', (HYPR / "colors.lua").read_text(), re.M))
+wallpaper = re.search(r"^\s*path\s*=\s*(\S+)", (HYPR / "hyprpaper.conf").read_text(), re.M).group(1)
+colors["wallpaper"] = Path(wallpaper).name
 
 for name, dest in TARGETS.items():
     template = HYPR / "templates" / name

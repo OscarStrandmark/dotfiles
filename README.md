@@ -58,6 +58,7 @@ To change colours:
 ### Wallpapers
 
 Wallpapers are in `hypr/wallpapers/`. `hypr/hyprpaper.conf` selects one for all monitors.
+The login screen uses the same wallpaper. After you change it, run `install.sh` and then the `sudo` commands that it prints.
 `hypr/scripts/marble.py --seed <n>` makes a new marbled wallpaper. It takes about one minute.
 
 ### Login screen

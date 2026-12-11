@@ -175,20 +175,22 @@ setup_rice() {
 check_sddm_theme() {
     local theme="/usr/share/sddm/themes/silent"
     local gen="$HOME/.config/hypr/generated"
+    local wallpaper
+    wallpaper="$(sed -n 's/^[[:space:]]*path[[:space:]]*=[[:space:]]*//p' "$DOTFILES/hypr/hyprpaper.conf" | head -1)"
+    wallpaper="$(basename "$wallpaper")"
     if [ ! -d "$theme" ]; then
         echo "skip     SDDM theme (sddm-silent-theme not installed)"
         return
     fi
     if cmp -s "$gen/sddm-bluloco.conf" "$theme/configs/default.conf.user" \
-        && cmp -s "$DOTFILES/hypr/wallpapers/marble.png" "$theme/backgrounds/marble.png" \
+        && cmp -s "$DOTFILES/hypr/wallpapers/$wallpaper" "$theme/backgrounds/$wallpaper" \
         && cmp -s "$gen/sddm-theme.conf" /etc/sddm.conf.d/theme.conf; then
         echo "ok       SDDM theme"
         return
     fi
-    run cp "$DOTFILES/hypr/wallpapers/marble.png" "$gen/marble.png"
     echo "todo     SDDM theme is out of date. Run:"
     echo "           sudo cp $gen/sddm-bluloco.conf $theme/configs/default.conf.user"
-    echo "           sudo cp $gen/marble.png $theme/backgrounds/marble.png"
+    echo "           sudo cp $DOTFILES/hypr/wallpapers/$wallpaper $theme/backgrounds/$wallpaper"
     echo "           sudo install -Dm644 $gen/sddm-theme.conf /etc/sddm.conf.d/theme.conf"
 }
 
