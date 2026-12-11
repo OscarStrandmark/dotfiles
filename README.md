@@ -39,7 +39,7 @@ The rice uses Hyprland with the Lua config and the Bluloco Dark palette.
 ### Packages
 
 1. Install the repo packages:
-   `sudo pacman -S --needed hyprland waybar mako hyprpaper hyprlock hypridle qt6ct adw-gtk-theme python-numpy python-pillow ttf-0xproto-nerd noto-fonts noto-fonts-emoji hyprshot satty wl-clipboard sddm`
+   `sudo pacman -S --needed hyprland waybar mako hyprpaper hyprlock hypridle qt6ct adw-gtk-theme python-numpy python-pillow ttf-0xproto-nerd noto-fonts noto-fonts-emoji hyprshot satty wl-clipboard cliphist sddm`
 2. Install the AUR packages:
    `paru -S anyrun bibata-cursor-theme-bin sddm-silent-theme`
 3. Run `~/dotfiles/install.sh`.
@@ -65,6 +65,10 @@ To change colours:
 | Ctrl + Print | Active monitor |
 
 Each capture opens in satty. Press Ctrl + C to copy it. Press Ctrl + S to save it to `~/Pictures/Screenshots`.
+
+### Clipboard history
+
+cliphist stores copied text and images. Press Super + Shift + V to pick an entry in anyrun and copy it again.
 
 ### Wallpapers
 
