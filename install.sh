@@ -81,6 +81,20 @@ setup_git_local() {
     run git config --file "$GIT_LOCAL" user.email "$email"
 }
 
+# Git pages log and diff output through less.
+install_less() {
+    if command -v less >/dev/null 2>&1; then
+        echo "ok       less"
+        return
+    fi
+    if ! command -v pacman >/dev/null 2>&1; then
+        echo "skip     less (no pacman; install it with your package manager)"
+        return
+    fi
+    echo "install  less (sudo pacman)"
+    run sudo pacman -S --needed --noconfirm less
+}
+
 install_difftastic() {
     if command -v difft >/dev/null 2>&1; then
         echo "ok       difft ($(difft --version | head -1))"
@@ -229,6 +243,8 @@ done
 merge_claude_settings
 
 setup_rice
+
+install_less
 
 install_difftastic
 

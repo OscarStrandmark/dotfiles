@@ -28,6 +28,7 @@ You can run it again safely. It skips links that are already correct.
 The script also does these steps:
 
 - It asks for the git email for this machine and writes it to `~/.gitconfig.local`, which is not in the repo. Press Enter to keep the default, which is the current email in `~/.gitconfig.local`, the old `~/.gitconfig`, or `DEFAULT_GIT_EMAIL` in `install.sh`.
+- It installs `less` with `sudo pacman`, if `less` is not on your `PATH`. Git uses `less` to page `git log` and `git diff`.
 - It installs [difftastic](https://github.com/Wilfred/difftastic) (`difft`) to `~/.local/bin` from the latest GitHub release, if `difft` is not on your `PATH`. Git uses `difft` as its diff tool.
 - It merges `claude/settings.json` into `~/.claude/settings.json`. Repo values win. Keys that exist only in the local file, such as `autoMode`, are kept. The script backs up the old file first.
 
