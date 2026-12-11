@@ -35,11 +35,12 @@
     "icon-size": 14
   },
   "network": {
-    "format-wifi": "󰤨  {essid}",
+    "format-wifi": "󰤨",
     "format-ethernet": "󰈀",
     "format-disconnected": "󰤭",
     "tooltip-format": "{ifname}  {ipaddr}  {signalStrength}%",
-    "on-click": "kitty -e nmtui"
+    "on-click": "kitty -e nmtui",
+    "tooltip-format-wifi": "{essid}  {signalStrength}%  {ipaddr}"
   },
   "bluetooth": {
     "format": "󰂯",
