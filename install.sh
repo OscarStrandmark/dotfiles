@@ -178,7 +178,7 @@ setup_rice() {
         echo "set      GTK theme, dark preference and cursor"
         run gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark
         run gsettings set org.gnome.desktop.interface color-scheme prefer-dark
-        run gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Amber
+        run gsettings set org.gnome.desktop.interface cursor-theme Adwaita
         run gsettings set org.gnome.desktop.interface cursor-size 20
     fi
 

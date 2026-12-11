@@ -66,8 +66,8 @@ end)
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
-hl.env("XCURSOR_THEME", "Bibata-Modern-Amber")
-hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Amber")
+hl.env("XCURSOR_THEME", "Adwaita")
+hl.env("HYPRCURSOR_THEME", "Adwaita")
 hl.env("XCURSOR_SIZE", "20")
 hl.env("HYPRCURSOR_SIZE", "20")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
