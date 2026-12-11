@@ -1,0 +1,85 @@
+@import "colors.css";
+
+* {
+    font-family: "0xProto Nerd Font Propo", monospace;
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: alpha(@surface, 0.8);
+    border: 1px solid alpha(@blue, 0.55);
+    padding: 0 4px;
+}
+
+#workspaces button {
+    color: @muted;
+    padding: 0 8px;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: @bg;
+    background: @blue;
+}
+
+#workspaces button.urgent {
+    color: @bg;
+    background: @red;
+}
+
+#workspaces button:hover {
+    background: alpha(@blue, 0.25);
+    box-shadow: none;
+}
+
+#clock {
+    padding: 0 10px;
+    font-weight: bold;
+}
+
+#tray,
+#network,
+#bluetooth,
+#cpu,
+#memory,
+#temperature,
+#battery,
+#custom-power {
+    padding: 0 8px;
+}
+
+#network.disconnected,
+#bluetooth.off,
+#bluetooth.disabled {
+    color: @muted;
+}
+
+#cpu { color: @cyan; }
+#memory { color: @violet; }
+#temperature { color: @orange; }
+#temperature.critical { color: @red; }
+
+#battery.charging,
+#battery.plugged { color: @green; }
+#battery.warning:not(.charging) { color: @yellow; }
+#battery.critical:not(.charging) { color: @red; }
+
+#custom-power {
+    color: @red;
+    padding-right: 10px;
+}
+
+tooltip {
+    background: @surface;
+    border: 1px solid @blue;
+}

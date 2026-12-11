@@ -27,6 +27,12 @@ LINKS=(
     "claude/CLAUDE.md:.claude/CLAUDE.md"
     "claude/statusline.sh:.claude/statusline.sh"
     "claude/hooks:.claude/hooks"
+    "hypr:.config/hypr"
+    "waybar:.config/waybar"
+    "anyrun:.config/anyrun"
+    "qt6ct:.config/qt6ct"
+    "gtk-3.0/settings.ini:.config/gtk-3.0/settings.ini"
+    "icons/default/index.theme:.icons/default/index.theme"
 )
 
 for arg in "$@"; do
@@ -139,6 +145,53 @@ merge_claude_settings() {
     printf '%s\n' "$merged" > "$dest"
 }
 
+# Colour files for waybar, mako, anyrun, Qt, KDE, GTK and SDDM are generated from
+# hypr/colors.lua and are not in the repo.
+setup_rice() {
+    if command -v python3 >/dev/null 2>&1; then
+        echo "generate colour files from hypr/colors.lua"
+        run python3 "$DOTFILES/hypr/scripts/apply-colors.py"
+    else
+        echo "skip     colour files (python3 not found)"
+    fi
+
+    if command -v gsettings >/dev/null 2>&1; then
+        echo "set      GTK theme, dark preference and cursor"
+        run gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark
+        run gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+        run gsettings set org.gnome.desktop.interface cursor-theme Bibata-Modern-Amber
+        run gsettings set org.gnome.desktop.interface cursor-size 20
+    fi
+
+    if command -v kwriteconfig6 >/dev/null 2>&1; then
+        echo "set      Dolphin colour scheme = Bluloco"
+        run kwriteconfig6 --file dolphinrc --group UiSettings --key ColorScheme Bluloco
+    fi
+
+    check_sddm_theme
+}
+
+# The login screen lives in system folders, so the script only prints the sudo commands.
+check_sddm_theme() {
+    local theme="/usr/share/sddm/themes/silent"
+    local gen="$HOME/.config/hypr/generated"
+    if [ ! -d "$theme" ]; then
+        echo "skip     SDDM theme (sddm-silent-theme not installed)"
+        return
+    fi
+    if cmp -s "$gen/sddm-bluloco.conf" "$theme/configs/default.conf.user" \
+        && cmp -s "$DOTFILES/hypr/wallpapers/marble.png" "$theme/backgrounds/marble.png" \
+        && cmp -s "$gen/sddm-theme.conf" /etc/sddm.conf.d/theme.conf; then
+        echo "ok       SDDM theme"
+        return
+    fi
+    run cp "$DOTFILES/hypr/wallpapers/marble.png" "$gen/marble.png"
+    echo "todo     SDDM theme is out of date. Run:"
+    echo "           sudo cp $gen/sddm-bluloco.conf $theme/configs/default.conf.user"
+    echo "           sudo cp $gen/marble.png $theme/backgrounds/marble.png"
+    echo "           sudo install -Dm644 $gen/sddm-theme.conf /etc/sddm.conf.d/theme.conf"
+}
+
 link() {
     local src="$DOTFILES/$1"
     local dest="$HOME/$2"
@@ -172,6 +225,8 @@ for entry in "${LINKS[@]}"; do
 done
 
 merge_claude_settings
+
+setup_rice
 
 install_difftastic
 

@@ -1,3 +1,10 @@
 *.bak
 *~
 .idea/
+
+hypr/generated/
+hypr/hyprlock-colors.conf
+hypr/scripts/__pycache__/
+waybar/colors.css
+anyrun/colors.css
+qt6ct/colors/

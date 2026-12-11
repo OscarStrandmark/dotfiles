@@ -1,0 +1,59 @@
+@import url("colors.css");
+
+* {
+  font-family: "0xProto Nerd Font Propo", monospace;
+  font-size: 14px;
+}
+
+window {
+  background: transparent;
+}
+
+box.main {
+  padding: 8px;
+  margin: 10px;
+  border-radius: 0;
+  border: 1px solid @blue;
+  background-color: alpha(@surface, 0.85);
+}
+
+text {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 0;
+  color: @fg;
+  background: alpha(@bg, 0.7);
+  caret-color: @yellow;
+}
+
+.matches {
+  background-color: transparent;
+}
+
+list.plugin {
+  background-color: transparent;
+}
+
+box.plugin:first-child {
+  margin-top: 6px;
+}
+
+label.match {
+  color: @fg;
+}
+
+label.match.description {
+  font-size: 11px;
+  color: @muted;
+}
+
+.match {
+  background: transparent;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+}
+
+.match:selected {
+  border-left: 2px solid @yellow;
+  background: alpha(@blue, 0.18);
+}
