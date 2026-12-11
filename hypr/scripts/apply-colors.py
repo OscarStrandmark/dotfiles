@@ -14,6 +14,8 @@ TARGETS = {
     "kde-scheme.colors": HOME / ".local/share/color-schemes/Bluloco.colors",
     "sddm-silent.conf": HYPR / "generated/sddm-bluloco.conf",
     "satty-config.toml": HOME / ".config/satty/config.toml",
+    "kitty-theme.conf": HOME / ".config/kitty/rice-theme.conf",
+    "nvim-palette.lua": HOME / ".config/nvim/lua/rice_palette.lua",
     "gtk.css": [HOME / ".config/gtk-3.0/gtk.css", HOME / ".config/gtk-4.0/gtk.css"],
 }
 

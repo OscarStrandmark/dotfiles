@@ -8,3 +8,5 @@ hypr/scripts/__pycache__/
 waybar/colors.css
 anyrun/colors.css
 qt6ct/colors/
+kitty/rice-theme.conf
+nvim/lua/rice_palette.lua

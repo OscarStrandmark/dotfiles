@@ -12,6 +12,8 @@ local c = {
     orange   = "e0873a",
     salmon   = "e0918a",
     pink     = "ff78f8",
+    black    = "41444d",
+    white    = "e6eaf0",
 }
 
 function c.rgba(name, alpha)

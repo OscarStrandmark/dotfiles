@@ -5,7 +5,7 @@ return {
         function()
             require("lualine").setup({
                 options = {
-                    theme = 'bluloco'
+                    theme = 'auto'
                 }
             })
         end

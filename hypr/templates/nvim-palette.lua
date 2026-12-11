@@ -1,0 +1,18 @@
+return {
+    base00 = "#{{bg}}",
+    base01 = "#{{surface}}",
+    base02 = "#{{surface2}}",
+    base03 = "#{{muted}}",
+    base04 = "#{{muted}}",
+    base05 = "#{{fg}}",
+    base06 = "#{{fg}}",
+    base07 = "#{{white}}",
+    base08 = "#{{salmon}}",
+    base09 = "#{{red}}",
+    base0A = "#{{yellow}}",
+    base0B = "#{{sage}}",
+    base0C = "#{{green}}",
+    base0D = "#{{teal}}",
+    base0E = "#{{orange}}",
+    base0F = "#{{muted}}",
+}
