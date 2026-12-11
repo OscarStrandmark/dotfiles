@@ -49,6 +49,7 @@ The rice uses Hyprland with the Lua config and the Bluloco Dark palette.
 `hypr/colors.lua` is the only source of colours.
 `hypr/scripts/apply-colors.py` renders `hypr/templates/` into the colour files for waybar, mako, hyprlock, anyrun, qt6ct, KDE, GTK and SDDM.
 The generated files are not in the repo. `install.sh` runs the script.
+The script also writes `userChrome.css` and `userContent.css` into the active LibreWolf profile. Turn on `toolkit.legacyUserProfileCustomizations.stylesheets` in `about:config` and restart LibreWolf to use them.
 
 To change colours:
 

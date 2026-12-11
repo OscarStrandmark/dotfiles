@@ -19,6 +19,20 @@ TARGETS = {
     "gtk.css": [HOME / ".config/gtk-3.0/gtk.css", HOME / ".config/gtk-4.0/gtk.css"],
 }
 
+def librewolf_chrome():
+    ini = HOME / ".config/librewolf/librewolf/profiles.ini"
+    if not ini.exists():
+        return None
+    text = ini.read_text()
+    match = re.search(r"^\[Install[^\]]*\][^\[]*?^Default=(.+)$", text, re.M) or re.search(r"^Path=(.+)$(?=[^\[]*^Default=1)", text, re.M)
+    return ini.parent / match.group(1).strip() / "chrome" if match else None
+
+
+chrome = librewolf_chrome()
+if chrome:
+    TARGETS["librewolf-userChrome.css"] = chrome / "userChrome.css"
+    TARGETS["librewolf-userContent.css"] = chrome / "userContent.css"
+
 colors = dict(re.findall(r'^\s*(\w+)\s*=\s*"([0-9a-fA-F]{6})"', (HYPR / "colors.lua").read_text(), re.M))
 wallpaper = re.search(r"^\s*path\s*=\s*(\S+)", (HYPR / "hyprpaper.conf").read_text(), re.M).group(1)
 colors["wallpaper"] = Path(wallpaper).name

@@ -1,0 +1,63 @@
+:root {
+    --lwt-accent-color: #{{surface}} !important;
+    --lwt-accent-color-inactive: #{{surface}} !important;
+    --lwt-text-color: #{{fg}} !important;
+    --toolbar-bgcolor: #{{bg}} !important;
+    --toolbar-color: #{{fg}} !important;
+    --toolbarbutton-icon-fill: #{{fg}} !important;
+    --toolbarbutton-hover-background: color-mix(in srgb, #{{teal}} 20%, transparent) !important;
+    --toolbarbutton-active-background: color-mix(in srgb, #{{teal}} 35%, transparent) !important;
+    --toolbar-field-background-color: #{{surface}} !important;
+    --toolbar-field-color: #{{fg}} !important;
+    --toolbar-field-border-color: #{{surface2}} !important;
+    --toolbar-field-focus-background-color: #{{surface}} !important;
+    --toolbar-field-focus-color: #{{fg}} !important;
+    --toolbar-field-focus-border-color: #{{teal}} !important;
+    --focus-outline-color: #{{teal}} !important;
+    --tab-selected-bgcolor: #{{bg}} !important;
+    --tab-selected-textcolor: #{{fg}} !important;
+    --tab-loading-fill: #{{teal}} !important;
+    --tab-attention-icon-color: #{{orange}} !important;
+    --chrome-content-separator-color: #{{surface2}} !important;
+    --arrowpanel-background: #{{surface}} !important;
+    --arrowpanel-color: #{{fg}} !important;
+    --arrowpanel-border-color: #{{surface2}} !important;
+    --panel-background: #{{surface}} !important;
+    --panel-color: #{{fg}} !important;
+    --panel-border-color: #{{surface2}} !important;
+    --panel-separator-color: #{{surface2}} !important;
+    --urlbarView-highlight-background: #{{teal}} !important;
+    --urlbarView-highlight-color: #{{bg}} !important;
+    --urlbarView-hover-background: color-mix(in srgb, #{{teal}} 18%, transparent) !important;
+    --sidebar-background-color: #{{surface}} !important;
+    --sidebar-text-color: #{{fg}} !important;
+    --button-primary-bgcolor: #{{teal}} !important;
+    --button-primary-hover-bgcolor: #{{sage}} !important;
+    --button-primary-color: #{{bg}} !important;
+    --link-color: #{{teal}} !important;
+}
+
+.tab-background {
+    border-radius: 0 !important;
+}
+
+.tab-background[selected] {
+    box-shadow: inset 0 2px 0 #{{teal}} !important;
+}
+
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) {
+    background-color: color-mix(in srgb, #{{teal}} 12%, transparent) !important;
+}
+
+#urlbar-background,
+#searchbar,
+.urlbarView-row,
+menupopup,
+panel {
+    border-radius: 0 !important;
+}
+
+#urlbar[focused] > #urlbar-background {
+    outline: 1px solid #{{teal}} !important;
+    outline-offset: 0 !important;
+}

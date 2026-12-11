@@ -1,0 +1,14 @@
+@-moz-document url("about:newtab"), url("about:home"), url("about:blank"), url("about:privatebrowsing") {
+    :root {
+        --newtab-background-color: #{{bg}} !important;
+        --newtab-background-color-secondary: #{{surface}} !important;
+        --newtab-text-primary-color: #{{fg}} !important;
+        --newtab-primary-action-background: #{{teal}} !important;
+    }
+
+    html,
+    body {
+        background-color: #{{bg}} !important;
+        color: #{{fg}} !important;
+    }
+}
