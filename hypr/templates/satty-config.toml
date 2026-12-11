@@ -11,4 +11,4 @@ primary-highlighter = "block"
 family = "0xProto Nerd Font Propo"
 
 [color-palette]
-palette = ["#{{blue}}", "#{{yellow}}", "#{{red}}", "#{{green}}", "#{{orange}}", "#{{fg}}"]
+palette = ["#{{teal}}", "#{{yellow}}", "#{{red}}", "#{{green}}", "#{{orange}}", "#{{fg}}"]

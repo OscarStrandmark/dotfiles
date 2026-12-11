@@ -1,7 +1,7 @@
 font=0xProto Nerd Font Propo 11
 background-color=#{{surface}}d9
 text-color=#{{fg}}
-border-color=#{{blue}}
+border-color=#{{teal}}
 progress-color=over #{{surface2}}
 border-size=1
 border-radius=0

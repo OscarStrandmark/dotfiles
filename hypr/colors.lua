@@ -4,13 +4,13 @@ local c = {
     surface2 = "44474d",
     fg       = "b9c0cb",
     muted    = "8f9aae",
-    blue     = "3476ff",
-    cyan     = "10b1fe",
-    yellow   = "ffcc00",
+    teal     = "1fa8b8",
+    sage     = "8fc2b0",
+    yellow   = "e8d239",
     red      = "fc2f52",
     green    = "25a45c",
-    orange   = "ff936a",
-    violet   = "7a82da",
+    orange   = "e0873a",
+    salmon   = "e0918a",
     pink     = "ff78f8",
 }
 

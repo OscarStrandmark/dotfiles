@@ -17,7 +17,7 @@ window#waybar {
 .modules-center,
 .modules-right {
     background: alpha(@surface, 0.8);
-    border: 1px solid alpha(@blue, 0.55);
+    border: 1px solid alpha(@teal, 0.55);
     padding: 0 4px;
 }
 
@@ -29,7 +29,7 @@ window#waybar {
 
 #workspaces button.active {
     color: @bg;
-    background: @blue;
+    background: @teal;
 }
 
 #workspaces button.urgent {
@@ -38,7 +38,7 @@ window#waybar {
 }
 
 #workspaces button:hover {
-    background: alpha(@blue, 0.25);
+    background: alpha(@teal, 0.25);
     box-shadow: none;
 }
 
@@ -64,8 +64,8 @@ window#waybar {
     color: @muted;
 }
 
-#cpu { color: @cyan; }
-#memory { color: @violet; }
+#cpu { color: @sage; }
+#memory { color: @salmon; }
 #temperature { color: @orange; }
 #temperature.critical { color: @red; }
 
@@ -81,5 +81,5 @@ window#waybar {
 
 tooltip {
     background: @surface;
-    border: 1px solid @blue;
+    border: 1px solid @teal;
 }

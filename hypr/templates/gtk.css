@@ -1,5 +1,5 @@
-@define-color accent_color #{{blue}};
-@define-color accent_bg_color #{{blue}};
+@define-color accent_color #{{teal}};
+@define-color accent_bg_color #{{teal}};
 @define-color accent_fg_color #ffffff;
 @define-color destructive_color #{{red}};
 @define-color destructive_bg_color #{{red}};
@@ -26,8 +26,8 @@
 @define-color popover_fg_color #{{fg}};
 
 :root {
-    --accent-color: #{{blue}};
-    --accent-bg-color: #{{blue}};
+    --accent-color: #{{teal}};
+    --accent-bg-color: #{{teal}};
     --accent-fg-color: #ffffff;
     --destructive-bg-color: #{{red}};
     --success-color: #{{green}};
